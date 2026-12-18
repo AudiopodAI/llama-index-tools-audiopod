@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-tools-audiopod"
+version = "0.1.0"
+description = "llama-index tools audiopod integration: transcription, stem separation, noise removal, speaker separation and text to speech"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AudioPod AI", email = "support@audiopod.ai" }]
+maintainers = [{ name = "audiopod" }]
+requires-python = ">=3.10,<4.0"
+keywords = ["llama-index", "llamaindex", "audiopod", "audio", "transcription", "speech-to-text", "stem-separation", "noise-reduction", "text-to-speech", "ai-agents", "tools"]
+dependencies = [
+    "audiopod>=2.15.0",
+    "llama-index-core>=0.14.0,<0.15",
+]
+
+[project.urls]
+Homepage = "https://go2.gg/ap-gh-home"
+Documentation = "https://go2.gg/ap-gh-py-docs"
+
+[dependency-groups]
+dev = ["pytest>=8.0.0"]
+
+[tool.hatch.build.targets.sdist]
+include = ["llama_index/"]
+exclude = ["**/BUILD"]
+
+[tool.hatch.build.targets.wheel]
+include = ["llama_index/"]
+exclude = ["**/BUILD"]
+
+[tool.llamahub]
+contains_example = false
+import_path = "llama_index.tools.audiopod"
+
+[tool.llamahub.class_authors]
+AudioPodToolSpec = "audiopod"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
